@@ -1,0 +1,1203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SafeShout - Safe Youth Reporting Platform</title>
+    <meta name="description" content="SafeShout - Secure youth reporting platform enabling anonymous and confidential reporting of concerns">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #4f46e5;
+            --primary-dark: #4338ca;
+            --secondary: #6366f1;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --muted: #6b7280;
+            --border: #e5e7eb;
+            --surface: #f9fafb;
+            --card: #ffffff;
+            --text-primary: #1f2937;
+            --text-muted: #6b7280;
+            --red-50: #fef2f2;
+            --red-500: #ef4444;
+            --red-600: #dc2626;
+            --red-700: #b91c1c;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: #f3f4f6;
+            min-height: 100vh;
+            line-height: 1.6;
+            color: var(--text-primary);
+        }
+        
+        /* Crisis Banner */
+        .crisis-banner {
+            background: var(--red-50);
+            border-left: 4px solid var(--red-500);
+            padding: 12px 16px;
+        }
+        
+        .crisis-content {
+            max-width: 1024px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            font-size: 14px;
+        }
+        
+        .crisis-icon {
+            width: 20px;
+            height: 20px;
+            color: var(--red-500);
+            margin-right: 12px;
+            flex-shrink: 0;
+        }
+        
+        .crisis-text strong {
+            color: var(--red-700);
+        }
+        
+        .crisis-text {
+            color: var(--red-600);
+        }
+        
+        /* App Header */
+        .app-header {
+            background: white;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            border-bottom: 1px solid #f3f4f6;
+        }
+        
+        .header-content {
+            max-width: 1024px;
+            margin: 0 auto;
+            padding: 24px 16px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+        
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        
+        .logo-text h1 {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .logo-text p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+        
+        .header-nav {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+        }
+        
+        .nav-link {
+            font-size: 14px;
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+        
+        .nav-link:hover {
+            color: var(--text-primary);
+        }
+        
+        .secure-badge {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+        
+        /* Mobile Toggle */
+        .mobile-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1000;
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 8px 12px;
+            font-size: 12px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Main Container */
+        .main-container {
+            max-width: 1024px;
+            margin: 0 auto;
+            padding: 32px 16px;
+        }
+        
+        .main-container.mobile {
+            max-width: 448px;
+            padding: 12px 8px;
+        }
+        
+        /* Workflow Container */
+        .workflow-container {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .workflow-container.mobile {
+            border-radius: 4px;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+        }
+        
+        /* Progress Indicator */
+        .progress-indicator {
+            background: var(--surface);
+            padding: 20px 24px;
+            border-bottom: 1px solid var(--border);
+        }
+        
+        .progress-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+        
+        .step-info h2 {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .step-info p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+        
+        .step-counter {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+        
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #e5e7eb;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: var(--primary);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+        
+        /* Form Content */
+        .form-content {
+            padding: 32px 24px;
+        }
+        
+        .form-content.mobile {
+            padding: 20px 16px;
+        }
+        
+        /* Section Groups */
+        .section-group {
+            margin-bottom: 40px;
+        }
+        
+        .section-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .section-subtitle {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+        
+        /* Card Grid */
+        .card-grid {
+            display: grid;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        
+        .card-grid.two-col {
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        }
+        
+        .card-grid.three-col {
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        }
+        
+        /* Option Cards */
+        .option-card {
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+            position: relative;
+        }
+        
+        .option-card:hover {
+            border-color: var(--primary);
+            background: #fafbff;
+        }
+        
+        .option-card.selected {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: white;
+        }
+        
+        .option-card.red {
+            border-color: #fca5a5;
+        }
+        
+        .option-card.red:hover, .option-card.red.selected {
+            border-color: var(--danger);
+            background: var(--danger);
+            color: white;
+        }
+        
+        .option-icon {
+            width: 48px;
+            height: 48px;
+            margin: 0 auto 12px auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 12px;
+            background: var(--surface);
+        }
+        
+        .option-card.selected .option-icon {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+        
+        .option-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .option-description {
+            font-size: 14px;
+            opacity: 0.8;
+        }
+        
+        /* Form Fields */
+        .form-group {
+            margin-bottom: 24px;
+        }
+        
+        .form-label {
+            display: block;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+        
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: inherit;
+            transition: border-color 0.2s;
+        }
+        
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.1);
+        }
+        
+        .form-textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        /* Map Container */
+        .map-container {
+            height: 300px;
+            background: var(--surface);
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            margin-top: 12px;
+        }
+        
+        /* File Upload */
+        .file-upload {
+            border: 2px dashed var(--border);
+            border-radius: 8px;
+            padding: 32px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .file-upload:hover {
+            border-color: var(--primary);
+            background: #fafbff;
+        }
+        
+        .file-upload input {
+            display: none;
+        }
+        
+        .file-list {
+            margin-top: 12px;
+        }
+        
+        .file-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            background: var(--surface);
+            border-radius: 6px;
+            margin-bottom: 4px;
+            font-size: 14px;
+        }
+        
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s;
+            min-width: 120px;
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background: var(--primary-dark);
+            transform: translateY(-1px);
+        }
+        
+        .btn-secondary {
+            background: var(--surface);
+            color: var(--text-primary);
+            border: 2px solid var(--border);
+        }
+        
+        .btn-secondary:hover {
+            background: #f3f4f6;
+        }
+        
+        .btn-group {
+            display: flex;
+            gap: 12px;
+            margin-top: 32px;
+        }
+        
+        /* Success Screen */
+        .success-screen {
+            text-align: center;
+            padding: 48px 24px;
+        }
+        
+        .success-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 24px auto;
+            background: var(--success);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 32px;
+        }
+        
+        .success-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--success);
+            margin-bottom: 16px;
+        }
+        
+        .success-message {
+            font-size: 16px;
+            color: var(--text-muted);
+            margin-bottom: 24px;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .reference-card {
+            background: var(--surface);
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            margin: 24px 0;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .reference-label {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 8px;
+        }
+        
+        .reference-number {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary);
+            font-family: 'Courier New', monospace;
+        }
+        
+        /* Privacy Info */
+        .privacy-info {
+            background: #eff6ff;
+            border: 1px solid #bfdbfe;
+            border-radius: 8px;
+            padding: 16px;
+            margin: 24px 0;
+        }
+        
+        .privacy-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+        
+        .privacy-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1d4ed8;
+        }
+        
+        .privacy-text {
+            font-size: 14px;
+            color: #1e40af;
+            line-height: 1.5;
+        }
+        
+        /* Hidden class */
+        .hidden {
+            display: none;
+        }
+        
+        /* Section reveal animation */
+        .section-reveal {
+            animation: sectionFadeIn 0.6s ease-out;
+        }
+        
+        @keyframes sectionFadeIn {
+            from { 
+                opacity: 0; 
+                transform: translateY(20px); 
+            }
+            to { 
+                opacity: 1; 
+                transform: translateY(0); 
+            }
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .header-nav {
+                display: none;
+            }
+            
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+            }
+            
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="mobile-toggle" onclick="toggleMobileView()">
+        📱 Toggle Mobile View
+    </div>
+    
+    <!-- Crisis Banner -->
+    <div class="crisis-banner">
+        <div class="crisis-content">
+            <svg class="crisis-icon" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M12 2L1 21h22L12 2zm0 3.5L19.5 19h-15L12 5.5zM11 10v4h2v-4h-2zm0 6v2h2v-2h-2z"/>
+            </svg>
+            <div>
+                <strong>In Crisis?</strong>
+                <span class="crisis-text">Call Emergency Services (999) or PAPYRUS Prevention of Young Suicide (0800 068 4141) for immediate help. Text HOPELINEUK to 88247.</span>
+            </div>
+        </div>
+    </div>
+    
+    <!-- App Header -->
+    <header class="app-header">
+        <div class="header-content">
+            <a href="#" class="logo-section">
+                <div class="logo-icon">
+                    <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2C13.1 2 14 2.9 14 4C14 5.1 13.1 6 12 6C10.9 6 10 5.1 10 4C10 2.9 10.9 2 12 2ZM21 9V7L15 4V2H9V4L3 7V9H5V22H19V9H21ZM7 20V8H17V20H7Z"/>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <h1>SafeShout</h1>
+                    <p>Safe reporting for young people</p>
+                </div>
+            </a>
+            <div class="header-nav">
+                <a href="#" class="nav-link">Track Report</a>
+                <div class="secure-badge">
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M18,8A2,2 0 0,1 20,10V20A2,2 0 0,1 18,22H6A2,2 0 0,1 4,20V10A2,2 0 0,1 6,8H7V6A5,5 0 0,1 12,1A5,5 0 0,1 17,6V8H18M12,3A3,3 0 0,0 9,6V8H15V6A3,3 0 0,0 12,3Z"/>
+                    </svg>
+                    <span>Secure & Private</span>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Main Container -->
+    <div class="main-container" id="mainContainer">
+        <div class="workflow-container" id="workflowContainer">
+            <!-- Progress Indicator -->
+            <div class="progress-indicator">
+                <div class="progress-header">
+                    <div class="step-info">
+                        <h2 id="stepTitle">Report Basics</h2>
+                        <p id="stepDescription">Tell us about your concern</p>
+                    </div>
+                    <div class="step-counter" id="stepCounter">Step 1 of 2</div>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progressFill" style="width: 50%"></div>
+                </div>
+            </div>
+            
+            <!-- Step 1: Report Basics -->
+            <div class="form-content" id="step1">
+                <!-- Anonymous/Named Selection -->
+                <div class="section-group" id="reportModeSection">
+                    <h3 class="section-title">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M18,8A2,2 0 0,1 20,10V20A2,2 0 0,1 18,22H6A2,2 0 0,1 4,20V10A2,2 0 0,1 6,8H7V6A5,5 0 0,1 12,1A5,5 0 0,1 17,6V8H18M12,3A3,3 0 0,0 9,6V8H15V6A3,3 0 0,0 12,3Z"/>
+                        </svg>
+                        How would you like to report your concern?
+                    </h3>
+                    <p class="section-subtitle">Choose whether to report anonymously or create an account to track your submission.</p>
+                    
+                    <div class="card-grid two-col">
+                        <div class="option-card" data-value="anonymous" data-field="reportMode" onclick="selectOption(this)">
+                            <div class="option-icon">
+                                <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M18,8A2,2 0 0,1 20,10V20A2,2 0 0,1 18,22H6A2,2 0 0,1 4,20V10A2,2 0 0,1 6,8H7V6A5,5 0 0,1 12,1A5,5 0 0,1 17,6V8H18M12,3A3,3 0 0,0 9,6V8H15V6A3,3 0 0,0 12,3Z"/>
+                                </svg>
+                            </div>
+                            <div class="option-title">Anonymous Report</div>
+                            <div class="option-description">Submit your concern without providing personal details</div>
+                        </div>
+                        
+                        <div class="option-card" data-value="named" data-field="reportMode" onclick="selectOption(this)">
+                            <div class="option-icon">
+                                <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z"/>
+                                </svg>
+                            </div>
+                            <div class="option-title">Named Report</div>
+                            <div class="option-description">Create an account to track your submission and receive updates</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Report Type Selection -->
+                <div class="section-group hidden" id="reportTypeSection">
+                    <h3 class="section-title">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M16,6L18.29,8.29L13.41,13.17L9.41,9.17L2,16.59L3.41,18L9.41,12L13.41,16L19.71,9.71L22,12V6H16Z"/>
+                        </svg>
+                        Who are you raising this concern for?
+                    </h3>
+                    <p class="section-subtitle">Help us understand who this concern is about.</p>
+                    
+                    <div class="card-grid three-col">
+                        <div class="option-card" data-value="self" data-field="reportType" onclick="selectOption(this)">
+                            <div class="option-icon">
+                                <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z"/>
+                                </svg>
+                            </div>
+                            <div class="option-title">Something happening to me</div>
+                            <div class="option-description">Report concerns about yourself</div>
+                        </div>
+                        
+                        <div class="option-card" data-value="someone-else" data-field="reportType" onclick="selectOption(this)">
+                            <div class="option-icon">
+                                <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M16,4C18.21,4 20,5.79 20,8C20,10.21 18.21,12 16,12C13.79,12 12,10.21 12,8C12,5.79 13.79,4 16,4M16,14C20.42,14 24,15.79 24,18V20H8V18C8,15.79 11.58,14 16,14M8,4C10.21,4 12,5.79 12,8C12,10.21 10.21,12 8,12C5.79,12 4,10.21 4,8C4,5.79 5.79,4 8,4M8,14C12.42,14 16,15.79 16,18V20H0V18C0,15.79 3.58,14 8,14Z"/>
+                                </svg>
+                            </div>
+                            <div class="option-title">Someone I know</div>
+                            <div class="option-description">Report concerns about a friend, family member, or someone you know</div>
+                        </div>
+                        
+                        <div class="option-card" data-value="community" data-field="reportType" onclick="selectOption(this)">
+                            <div class="option-icon">
+                                <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M10,20V14H14V20H19V12H22L12,3L2,12H5V20H10Z"/>
+                                </svg>
+                            </div>
+                            <div class="option-title">My community or school</div>
+                            <div class="option-description">Report general concerns in your area or school</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Category Selection -->
+                <div class="section-group hidden" id="categorySection">
+                    <h3 class="section-title">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12,2L13.09,8.26L22,9L14.74,14.74L19.18,19.18L12,13L4.82,19.18L9.26,14.74L2,9L10.91,8.26L12,2Z"/>
+                        </svg>
+                        How would you describe your concern?
+                    </h3>
+                    <p class="section-subtitle">Select the category that most closely matches your situation.</p>
+                    
+                    <div class="card-grid">
+                        <div class="option-card red" data-value="abuse" data-field="category" onclick="selectOption(this)">
+                            <div class="option-icon">
+                                <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12 2L1 21h22L12 2zm0 3.5L19.5 19h-15L12 5.5zM11 10v4h2v-4h-2zm0 6v2h2v-2h-2z"/>
+                                </svg>
+                            </div>
+                            <div class="option-title">Abuse or Violence</div>
+                            <div class="option-description">Physical, emotional, or sexual abuse</div>
+                        </div>
+                        
+                        <div class="option-card" data-value="online-safety" data-field="category" onclick="selectOption(this)">
+                            <div class="option-icon">
+                                <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M21,16V4H3V16H21M21,2A2,2 0 0,1 23,4V16A2,2 0 0,1 21,18H14L12,21L10,18H3A2,2 0 0,1 1,16V4A2,2 0 0,1 3,2H21Z"/>
+                                </svg>
+                            </div>
+                            <div class="option-title">Online Safety</div>
+                            <div class="option-description">Cyberbullying, inappropriate content, or online predators</div>
+                        </div>
+                        
+                        <div class="option-card" data-value="mental-health" data-field="category" onclick="selectOption(this)">
+                            <div class="option-icon">
+                                <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M12,21.35L10.55,20.03C5.4,15.36 2,12.27 2,8.5C2,5.41 4.42,3 7.5,3C9.24,3 10.91,3.81 12,5.08C13.09,3.81 14.76,3 16.5,3C19.58,3 22,5.41 22,8.5C22,12.27 18.6,15.36 13.45,20.03L12,21.35Z"/>
+                                </svg>
+                            </div>
+                            <div class="option-title">Mental Health</div>
+                            <div class="option-description">Depression, anxiety, or emotional struggles</div>
+                        </div>
+                        
+                        <div class="option-card red" data-value="self-harm" data-field="category" onclick="selectOption(this)">
+                            <div class="option-icon">
+                                <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M9,3V4H4V6H5V19A2,2 0 0,0 7,21H17A2,2 0 0,0 19,19V6H20V4H15V3H9M7,6H17V19H7V6M9,8V17H11V8H9M13,8V17H15V8H13Z"/>
+                                </svg>
+                            </div>
+                            <div class="option-title">Self-Harm</div>
+                            <div class="option-description">Cutting, suicidal thoughts, or harmful behaviors</div>
+                        </div>
+                        
+                        <div class="option-card" data-value="bullying" data-field="category" onclick="selectOption(this)">
+                            <div class="option-icon">
+                                <svg width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
+                                    <path d="M9,22A1,1 0 0,1 8,21V18H4A2,2 0 0,1 2,16V4C2,2.89 2.9,2 4,2H20A2,2 0 0,1 22,4V16A2,2 0 0,1 20,18H13.9L10.2,21.71C10,21.9 9.75,22 9.5,22V22H9Z"/>
+                                </svg>
+                            </div>
+                            <div class="option-title">Bullying</div>
+                            <div class="option-description">Being picked on, excluded, or intimidated</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Privacy Info -->
+                <div class="privacy-info hidden" id="privacySection">
+                    <div class="privacy-header">
+                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M11,9H13V7H11M12,20C7.59,20 4,16.41 4,12C4,7.59 7.59,4 12,4C16.41,4 20,7.59 20,12C20,16.41 16.41,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M11,17H13V11H11V17Z"/>
+                        </svg>
+                        <span class="privacy-title">Your Privacy & Safety</span>
+                    </div>
+                    <div class="privacy-text">
+                        All reports are handled with complete confidentiality. Your information is encrypted and only accessed by trained safeguarding professionals. You can choose to remain anonymous at any time.
+                    </div>
+                </div>
+                
+                <div class="btn-group hidden" id="continueButtonSection">
+                    <button class="btn btn-primary" onclick="nextStep()">
+                        Continue to Details
+                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M8.5,17.5L15,12L8.5,6.5L10,5L18,12L10,19L8.5,17.5Z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Step 2: Report Details -->
+            <div class="form-content hidden" id="step2">
+                <div class="section-group">
+                    <h3 class="section-title">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z"/>
+                        </svg>
+                        Tell us about your concern
+                    </h3>
+                    <p class="section-subtitle">Provide as much detail as you feel comfortable sharing.</p>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Please describe your concern *</label>
+                        <textarea class="form-textarea" id="description" placeholder="Describe the situation, when it happened, who was involved, and any other details that might be helpful..."></textarea>
+                    </div>
+                </div>
+                
+                <div class="section-group">
+                    <h3 class="section-title">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12,11.5A2.5,2.5 0 0,1 9.5,9A2.5,2.5 0 0,1 12,6.5A2.5,2.5 0 0,1 14.5,9A2.5,2.5 0 0,1 12,11.5M12,2A7,7 0 0,0 5,9C5,14.25 12,22 12,22S19,14.25 19,9A7,7 0 0,0 12,2Z"/>
+                        </svg>
+                        Is their a location for this concern?
+                    </h3>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Where did this happen? (optional)</label>
+                        <input type="text" class="form-input" id="location" placeholder="e.g., School name, area, online platform">
+                        <div class="map-container">
+                            <div style="text-align: center; color: var(--text-muted);">
+                                📍 Interactive map integration<br>
+                                <small>Click to select location on map</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section-group">
+                    <h3 class="section-title">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12,20A8,8 0 0,0 20,12A8,8 0 0,0 12,4A8,8 0 0,0 4,12A8,8 0 0,0 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z"/>
+                        </svg>
+                        How often has this concern happened?
+                    </h3>
+                    
+                    <div class="form-group">
+                        <label class="form-label">Frequency of occurrence</label>
+                        <select class="form-select" id="frequency">
+                            <option value="">Select frequency...</option>
+                            <option value="once">This happened once</option>
+                            <option value="few-times">A few times</option>
+                            <option value="regularly">Regularly</option>
+                            <option value="ongoing">It's ongoing</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="section-group">
+                    <h3 class="section-title">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z"/>
+                        </svg>
+                        Upload any supporting files for your concern
+                    </h3>
+                    <p class="section-subtitle">Upload any images, videos, voice notes, or documents that might help.</p>
+                    
+                    <div class="form-group">
+                        <div class="file-upload" onclick="document.getElementById('fileInput').click()">
+                            <input type="file" id="fileInput" multiple accept="image/*,video/*,audio/*,.pdf,.doc,.docx,.txt">
+                            <div style="font-size: 24px; margin-bottom: 12px;">📎</div>
+                            <div style="font-weight: 600; margin-bottom: 8px;">Click to upload files</div>
+                            <div style="font-size: 14px; color: var(--text-muted);">Images, videos, audio, PDFs, or documents</div>
+                        </div>
+                        <div class="file-list" id="fileList"></div>
+                    </div>
+                </div>
+                
+                <!-- Named Report Fields -->
+                <div class="section-group hidden" id="namedFields">
+                    <h3 class="section-title">
+                        <svg width="20" height="20" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M12,4A4,4 0 0,1 16,8A4,4 0 0,1 12,12A4,4 0 0,1 8,8A4,4 0 0,1 12,4M12,14C16.42,14 20,15.79 20,18V20H4V18C4,15.79 7.58,14 12,14Z"/>
+                        </svg>
+                        Your Information
+                    </h3>
+                    <p class="section-subtitle">Required for named reports to track your submission.</p>
+                    
+                    <div style="display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));">
+                        <div class="form-group">
+                            <label class="form-label">Full Name *</label>
+                            <input type="text" class="form-input" id="fullName" placeholder="Enter your full name">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">Year Group / Age *</label>
+                            <input type="text" class="form-input" id="yearGroup" placeholder="e.g., Year 10, 16 years old">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="btn-group">
+                    <button class="btn btn-secondary" onclick="prevStep()">
+                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M15.5,17.5L9,12L15.5,6.5L14,5L6,12L14,19L15.5,17.5Z"/>
+                        </svg>
+                        Previous
+                    </button>
+                    <button class="btn btn-primary" onclick="submitReport()">
+                        Submit Report
+                        <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M2,21L23,12L2,3V10L17,12L2,14V21Z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Success Screen -->
+            <div class="success-screen hidden" id="successScreen">
+                <div class="success-icon">✓</div>
+                <h2 class="success-title">Report Submitted Successfully</h2>
+                <p class="success-message">
+                    Thank you for reporting your concern. Your submission has been received and will be reviewed by our safeguarding team within 24 hours.
+                </p>
+                
+                <div class="reference-card">
+                    <div class="reference-label">Your Reference Number</div>
+                    <div class="reference-number" id="referenceNumber">SR-2024-001</div>
+                </div>
+                
+                <div style="background: var(--surface); border-radius: 12px; padding: 24px; margin: 24px 0; text-align: left;">
+                    <h4 style="margin-bottom: 16px; color: var(--text-primary);">What happens next?</h4>
+                    <ul style="color: var(--text-muted); line-height: 1.8; list-style: none; padding: 0;">
+                        <li>• Our safeguarding team will review your report within 24 hours</li>
+                        <li>• You may be contacted for additional information if needed</li>
+                        <li>• Keep your reference number for future correspondence</li>
+                        <li>• You can use it to check the status of your report</li>
+                    </ul>
+                </div>
+                
+                <button class="btn btn-primary" onclick="newReport()">Submit Another Report</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Form data storage
+        let formData = {
+            reportMode: '',
+            reportType: '',
+            category: '',
+            description: '',
+            location: '',
+            frequency: '',
+            urgency: '',
+            files: [],
+            fullName: '',
+            yearGroup: ''
+        };
+        
+        let currentStep = 1;
+        let isMobile = false;
+        
+        // Option selection handler
+        function selectOption(element) {
+            const field = element.dataset.field;
+            const value = element.dataset.value;
+            
+            // Remove selected class from siblings
+            const siblings = element.parentElement.children;
+            for (let sibling of siblings) {
+                sibling.classList.remove('selected');
+            }
+            
+            // Add selected class to clicked element
+            element.classList.add('selected');
+            
+            // Store the value
+            formData[field] = value;
+            
+            // Progressive section reveal
+            if (field === 'reportMode') {
+                // Show report type section with animation
+                setTimeout(() => {
+                    document.getElementById('reportTypeSection').classList.remove('hidden');
+                    document.getElementById('reportTypeSection').classList.add('section-reveal');
+                }, 300);
+                
+                // Show/hide named fields based on report mode
+                const namedFields = document.getElementById('namedFields');
+                if (value === 'named') {
+                    namedFields.classList.remove('hidden');
+                } else {
+                    namedFields.classList.add('hidden');
+                }
+            } else if (field === 'reportType') {
+                // Show category section with animation
+                setTimeout(() => {
+                    document.getElementById('categorySection').classList.remove('hidden');
+                    document.getElementById('categorySection').classList.add('section-reveal');
+                }, 300);
+            } else if (field === 'category') {
+                // Show privacy info and continue button with animation
+                setTimeout(() => {
+                    document.getElementById('privacySection').classList.remove('hidden');
+                    document.getElementById('privacySection').classList.add('section-reveal');
+                }, 300);
+                setTimeout(() => {
+                    document.getElementById('continueButtonSection').classList.remove('hidden');
+                    document.getElementById('continueButtonSection').classList.add('section-reveal');
+                }, 600);
+            }
+            
+            console.log('Selected:', field, value);
+        }
+        
+        // Step navigation
+        function nextStep() {
+            // Validate step 1
+            if (!formData.reportMode || !formData.reportType || !formData.category) {
+                alert('Please complete all required selections before continuing.');
+                return;
+            }
+            
+            currentStep = 2;
+            updateStepDisplay();
+            updateProgress();
+        }
+        
+        function prevStep() {
+            currentStep = 1;
+            updateStepDisplay();
+            updateProgress();
+        }
+        
+        function updateStepDisplay() {
+            // Hide all steps
+            document.getElementById('step1').classList.add('hidden');
+            document.getElementById('step2').classList.add('hidden');
+            document.getElementById('successScreen').classList.add('hidden');
+            
+            // Show current step
+            if (currentStep === 1) {
+                document.getElementById('step1').classList.remove('hidden');
+                document.getElementById('stepTitle').textContent = 'Report Basics';
+                document.getElementById('stepDescription').textContent = 'Tell us about your concern';
+                document.getElementById('stepCounter').textContent = 'Step 1 of 2';
+            } else if (currentStep === 2) {
+                document.getElementById('step2').classList.remove('hidden');
+                document.getElementById('stepTitle').textContent = 'Report Details';
+                document.getElementById('stepDescription').textContent = 'Provide additional information';
+                document.getElementById('stepCounter').textContent = 'Step 2 of 2';
+            } else if (currentStep === 'success') {
+                document.getElementById('successScreen').classList.remove('hidden');
+                document.querySelector('.progress-indicator').style.display = 'none';
+            }
+        }
+        
+        function updateProgress() {
+            const progressFill = document.getElementById('progressFill');
+            if (currentStep === 1) {
+                progressFill.style.width = '50%';
+            } else if (currentStep === 2) {
+                progressFill.style.width = '100%';
+            }
+        }
+        
+        // Form submission
+        function submitReport() {
+            // Validate required fields
+            const description = document.getElementById('description').value.trim();
+            if (!description) {
+                alert('Please provide a description of what happened.');
+                return;
+            }
+            
+            // Collect form data
+            formData.description = description;
+            formData.location = document.getElementById('location').value;
+            formData.frequency = document.getElementById('frequency').value;
+            
+            // Validate named report fields
+            if (formData.reportMode === 'named') {
+                formData.fullName = document.getElementById('fullName').value;
+                formData.yearGroup = document.getElementById('yearGroup').value;
+                
+                if (!formData.fullName || !formData.yearGroup) {
+                    alert('Please complete your personal information for named reports.');
+                    return;
+                }
+            }
+            
+            // Generate reference number
+            const refNum = 'SR-' + new Date().getFullYear() + '-' + String(Math.floor(Math.random() * 9999) + 1).padStart(3, '0');
+            document.getElementById('referenceNumber').textContent = refNum;
+            
+            // Log submission (in real app, this would send to server)
+            console.log('SafeShout Report Submitted:', formData);
+            
+            // Show success screen
+            currentStep = 'success';
+            updateStepDisplay();
+        }
+        
+        // New report
+        function newReport() {
+            // Reset form data
+            formData = {
+                reportMode: '',
+                reportType: '',
+                category: '',
+                description: '',
+                location: '',
+                frequency: '',
+                urgency: '',
+                files: [],
+                fullName: '',
+                yearGroup: ''
+            };
+            
+            // Reset form fields
+            document.getElementById('description').value = '';
+            document.getElementById('location').value = '';
+            document.getElementById('frequency').value = '';
+            document.getElementById('fullName').value = '';
+            document.getElementById('yearGroup').value = '';
+            document.getElementById('fileList').innerHTML = '';
+            
+            // Clear all selections
+            document.querySelectorAll('.option-card.selected').forEach(card => {
+                card.classList.remove('selected');
+            });
+            
+            // Hide all progressive sections on step 1
+            document.getElementById('reportTypeSection').classList.add('hidden');
+            document.getElementById('categorySection').classList.add('hidden');
+            document.getElementById('privacySection').classList.add('hidden');
+            document.getElementById('continueButtonSection').classList.add('hidden');
+            document.getElementById('namedFields').classList.add('hidden');
+            
+            // Reset to step 1
+            currentStep = 1;
+            updateStepDisplay();
+            updateProgress();
+            
+            // Show progress indicator again
+            document.querySelector('.progress-indicator').style.display = 'block';
+        }
+        
+        // File upload handling
+        document.getElementById('fileInput').addEventListener('change', function(e) {
+            const fileList = document.getElementById('fileList');
+            fileList.innerHTML = '';
+            formData.files = [];
+            
+            for (let file of e.target.files) {
+                const fileItem = document.createElement('div');
+                fileItem.className = 'file-item';
+                fileItem.innerHTML = `
+                    <svg width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z"/>
+                    </svg>
+                    <span>${file.name} (${(file.size / 1024).toFixed(1)} KB)</span>
+                `;
+                fileList.appendChild(fileItem);
+                formData.files.push(file);
+            }
+        });
+        
+        // Mobile view toggle
+        function toggleMobileView() {
+            isMobile = !isMobile;
+            const mainContainer = document.getElementById('mainContainer');
+            const workflowContainer = document.getElementById('workflowContainer');
+            const formContents = document.querySelectorAll('.form-content');
+            
+            if (isMobile) {
+                mainContainer.classList.add('mobile');
+                workflowContainer.classList.add('mobile');
+                formContents.forEach(content => content.classList.add('mobile'));
+            } else {
+                mainContainer.classList.remove('mobile');
+                workflowContainer.classList.remove('mobile');
+                formContents.forEach(content => content.classList.remove('mobile'));
+            }
+        }
+        
+        // Initialize
+        updateProgress();
+        console.log('SafeShout Platform Loaded - Full Design Replica');
+        console.log('Features: Exact UI match, Anonymous/Named reporting, Progressive workflow, Mobile toggle');
+    </script>
+</body>
+</html>
